@@ -5,18 +5,20 @@ plugins {
 }
 
 group = "com.artificyal.adonisjs"
-version = "1.0.0"
+version = "1.1.0"
 
 repositories {
     mavenCentral()
 }
 
-// Configure Gradle IntelliJ Plugin
-intellij {
-    version.set("2023.3.3") // Target IDE version
-    type.set("IC") // IntelliJ Community Edition
+dependencies {
+    implementation("com.google.code.gson:gson:2.10.1")
+}
 
-    // Plugin Dependencies. Uses `platformPlugins` property from the Gradle IntelliJ Plugin
+intellij {
+    version.set("2023.3.3")
+    type.set("IC")
+
     plugins.set(listOf("org.jetbrains.plugins.terminal"))
 }
 
