@@ -18,9 +18,16 @@ import com.intellij.util.IconUtil
 class AdonisToolWindowFactory : ToolWindowFactory {
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
-        val myToolWindow = AdonisToolWindow(toolWindow)
+        val projectService = AdonisProjectService(project)
         val contentFactory = ContentFactory.getInstance()
-        val content = contentFactory.createContent(myToolWindow.getContent(), "", false)
+
+        val contentPanel = if (projectService.isAdonisProject()) {
+            RoutesPanel(project)
+        } else {
+            AdonisToolWindow(toolWindow).getContent()
+        }
+
+        val content = contentFactory.createContent(contentPanel, "", false)
         toolWindow.contentManager.addContent(content)
     }
 
