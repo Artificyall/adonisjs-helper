@@ -1,0 +1,23 @@
+<idea-plugin>
+    <id>com.artificyal.adonisjs.plugin</id>
+    <name>AdonisJS Helper</name>
+    <vendor email="artificyal@gmail.com" url="https://github.com/artificyall">Artificyal</vendor>
+
+    <description><![CDATA[
+    Helps to initialize AdonisJS projects via the IDE.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.terminal</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AdonisJS" secondary="true" icon="/icons/adonis.svg" anchor="right"
+                    factoryClass="com.artificyal.adonisjs.AdonisToolWindowFactory"/>
+    </extensions>
+
+    <actions>
+        <action id="com.artificyal.adonisjs.NewAdonisProject" class="com.artificyal.adonisjs.AdonisProjectAction" text="AdonisJS Project" description="Create a new AdonisJS project">
+            <add-to-group group-id="NewGroup" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
