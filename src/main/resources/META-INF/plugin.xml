@@ -4,7 +4,11 @@
     <vendor email="artificyal@gmail.com" url="https://github.com/artificyall">Artificyal</vendor>
 
     <description><![CDATA[
-    Helps to initialize AdonisJS projects via the IDE.
+    <p>Tools for <a href="https://adonisjs.com">AdonisJS</a> developers.</p>
+    <ul>
+      <li><b>New project wizard</b>: starter kit, database, auth guard and package manager, run through the official <code>create-adonisjs</code> initializer.</li>
+      <li><b>Routes explorer</b>: every route of your app (method, pattern, handler, name), with sorting, a filter by method and monorepo support.</li>
+    </ul>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
