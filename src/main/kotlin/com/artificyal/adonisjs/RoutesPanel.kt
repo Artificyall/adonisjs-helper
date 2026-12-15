@@ -31,6 +31,10 @@ class RoutesPanel(private val project: Project) : JPanel() {
         layout = BorderLayout()
         border = JBUI.Borders.empty(10)
 
+        // Route patterns, handlers and ace's stderr come from the project: never let Swing render them as HTML.
+        (table.getDefaultRenderer(Any::class.java) as? JComponent)?.putClientProperty("html.disable", true)
+        statusLabel.putClientProperty("html.disable", true)
+
         table.setAutoCreateRowSorter(true)
         table.setShowGrid(false)
         table.intercellSpacing = java.awt.Dimension(0, 0)
@@ -93,6 +97,7 @@ class RoutesPanel(private val project: Project) : JPanel() {
                 if (method.isEmpty()) continue
                 
                 val label = JLabel(method)
+                label.putClientProperty("html.disable", true)
                 label.isOpaque = true
                 label.font = label.font.deriveFont(java.awt.Font.BOLD, 10f)
                 label.border = JBUI.Borders.empty(2, 6)

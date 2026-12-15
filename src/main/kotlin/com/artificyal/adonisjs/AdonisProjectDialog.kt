@@ -2,6 +2,7 @@ package com.artificyal.adonisjs
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogWrapper
+import com.intellij.openapi.ui.ValidationInfo
 import com.intellij.openapi.ui.TextFieldWithBrowseButton
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.ui.components.JBLabel
@@ -46,10 +47,10 @@ class AdonisProjectDialog(project: Project?) : DialogWrapper(project) {
         textField.text = System.getProperty("user.home")
     }
 
-    private val kitComboBox = JComboBox(arrayOf("web", "api", "slim", "inertia"))
-    private val dbComboBox = JComboBox(arrayOf("sqlite", "postgres", "mysql", "mssql"))
-    private val authGuardComboBox = JComboBox(arrayOf("session", "access_tokens", "basic_auth"))
-    private val packageManagerComboBox = JComboBox(arrayOf("npm", "pnpm", "yarn", "bun"))
+    private val kitComboBox = JComboBox(TerminalRunner.KITS)
+    private val dbComboBox = JComboBox(TerminalRunner.DATABASES)
+    private val authGuardComboBox = JComboBox(TerminalRunner.AUTH_GUARDS)
+    private val packageManagerComboBox = JComboBox(TerminalRunner.PACKAGE_MANAGERS)
     private val gitInitCheckBox = javax.swing.JCheckBox(AdonisBundle.message("checkbox.gitInit"))
 
     init {
@@ -110,6 +111,20 @@ class AdonisProjectDialog(project: Project?) : DialogWrapper(project) {
         mainPanel.preferredSize = Dimension(500, 350)
 
         return mainPanel
+    }
+
+    override fun doValidate(): ValidationInfo? {
+        if (!ProjectNames.isValid(nameField.text)) {
+            return ValidationInfo(AdonisBundle.message("validation.projectName"), nameField)
+        }
+        val parent = File(locationField.text)
+        if (!parent.isDirectory) {
+            return ValidationInfo(AdonisBundle.message("validation.location"), locationField.textField)
+        }
+        if (File(parent, nameField.text).exists()) {
+            return ValidationInfo(AdonisBundle.message("validation.exists"), nameField)
+        }
+        return null
     }
 
     fun getConfiguration(): AdonisProjectConfig {
