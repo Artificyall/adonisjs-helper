@@ -4,6 +4,7 @@ import com.intellij.openapi.diagnostic.logger
 import com.intellij.openapi.project.Project
 import com.intellij.execution.configurations.GeneralCommandLine
 import com.intellij.execution.util.ExecUtil
+import com.intellij.ide.impl.isTrusted
 
 private val LOG = logger<RouteService>()
 
@@ -17,6 +18,10 @@ data class AdonisRoute(
 class RouteService(private val project: Project) {
 
     fun fetchRoutes(rootPath: String): Pair<String?, String?> {
+        // 'node ace' runs code from the opened project: refuse it until the user has trusted the project,
+        // like the IDE does for Gradle/npm scripts.
+        if (!project.isTrusted()) return null to AdonisBundle.message("routes.untrusted")
+
         val nodePaths = listOf("node", "/usr/local/bin/node", "/opt/homebrew/bin/node", "/bin/node")
         
         var lastError: String? = null
